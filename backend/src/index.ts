@@ -1,7 +1,15 @@
 import { sendPush } from "./apns";
 import { matchItems } from "./matcher";
 import { getCachedRecalls, refreshRecallCache } from "./recalls";
-import type { Env, NurseryItem } from "./types";
+import {
+  enforceRateLimit,
+  jsonResponse,
+  readJsonBody,
+  requireAdmin,
+  validateDeviceRegistration,
+  validateNurseryItems,
+} from "./security";
+import type { Env } from "./types";
 
 interface DeviceRegistration {
   deviceToken: string;
@@ -11,56 +19,54 @@ interface DeviceRegistration {
   updatedAt: string;
 }
 
-function json(data: unknown, status = 200): Response {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: { "content-type": "application/json; charset=utf-8" },
-  });
-}
-
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
 
     if (url.pathname === "/health") {
-      return json({ ok: true, service: "babynurserywatch-api" });
+      return jsonResponse({ ok: true, service: "babynurserywatch-api" });
     }
 
     if (url.pathname === "/v1/recalls" && request.method === "GET") {
       const cached = await getCachedRecalls(env.RECALL_CACHE);
-      return json(cached.recalls);
+      return jsonResponse(cached.recalls);
     }
 
     if (url.pathname === "/v1/match" && request.method === "POST") {
-      const payload = (await request.json()) as { items?: NurseryItem[] };
-      const items = payload.items ?? [];
+      const limited = await enforceRateLimit(request, env.RECALL_CACHE, "match");
+      if (limited) return limited;
+      const parsed = await readJsonBody<{ items?: unknown }>(request);
+      if (parsed instanceof Response) return parsed;
+      const validated = validateNurseryItems(parsed.items ?? []);
+      if (validated instanceof Response) return validated;
       const { recalls } = await getCachedRecalls(env.RECALL_CACHE);
-      const matches = matchItems(items, recalls);
-      return json({ matches, recallsFetchedAt: new Date().toISOString() });
+      const matches = matchItems(validated, recalls);
+      return jsonResponse({ matches, recallsFetchedAt: new Date().toISOString() });
     }
 
     if (url.pathname === "/v1/devices/register" && request.method === "POST") {
-      const body = (await request.json()) as Partial<DeviceRegistration>;
-      if (!body.deviceToken || !body.bundleId) {
-        return json({ error: "deviceToken and bundleId required" }, 400);
-      }
+      const limited = await enforceRateLimit(request, env.RECALL_CACHE, "register");
+      if (limited) return limited;
+      const parsed = await readJsonBody<Record<string, unknown>>(request);
+      if (parsed instanceof Response) return parsed;
+      const registration = validateDeviceRegistration(parsed);
+      if (registration instanceof Response) return registration;
       const record: DeviceRegistration = {
-        deviceToken: body.deviceToken,
-        bundleId: body.bundleId,
-        isPro: Boolean(body.isPro),
-        optIn: Boolean(body.optIn),
+        ...registration,
         updatedAt: new Date().toISOString(),
       };
       await env.DEVICE_REGISTRY.put(`device:${record.deviceToken}`, JSON.stringify(record));
-      return json({ ok: true });
+      return jsonResponse({ ok: true });
     }
 
     if (url.pathname === "/v1/admin/refresh" && request.method === "POST") {
+      const denied = requireAdmin(request, env);
+      if (denied) return denied;
       const recalls = await refreshRecallCache(env.RECALL_CACHE);
-      return json({ count: recalls.length });
+      return jsonResponse({ count: recalls.length });
     }
 
-    return json({ error: "not_found" }, 404);
+    return jsonResponse({ error: "not_found" }, 404);
   },
 
   async scheduled(_controller: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {

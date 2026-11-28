@@ -41,4 +41,6 @@ export interface Env {
   APNS_KEY_ID?: string;
   APNS_PRIVATE_KEY?: string;
   APNS_TOPIC?: string;
+  /** Bearer token for POST /v1/admin/refresh — set via `wrangler secret put ADMIN_SECRET` */
+  ADMIN_SECRET?: string;
 }

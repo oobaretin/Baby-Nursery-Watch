@@ -32,5 +32,6 @@ struct PrimaryActionBar: View {
         .padding(.horizontal, DesignTokens.spaceL)
         .padding(.vertical, DesignTokens.spaceM)
         .background(.ultraThinMaterial)
+        .accessibilityElement(children: .contain)
     }
 }

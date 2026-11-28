@@ -13,6 +13,9 @@ BabyNurseryWatchCore/   # Shared models, parsers, recall matcher (unit tested)
 ios/                    # Xcode 16+ app + StoreKit config
 backend/                # Optional Cloudflare Worker (KV cache, cron, match, APNs stub)
 docs/CLOUD_SETUP.md     # Worker + push deployment
+docs/PRIVACY.md         # In-app privacy policy (GitHub URL in AppLegalLinks.swift)
+docs/TERMS.md           # Terms of use
+docs/APP_STORE_CHECKLIST.md
 ```
 
 ## Core loop
@@ -139,4 +142,4 @@ Under `ios/BabyNurseryWatch/DesignSystem/`: tokens (`DesignTokens`, `DesignColor
 
 ## License
 
-Prototype scaffold for solo development. Verify recall data and legal copy before App Store submission.
+Prototype scaffold for solo development. Before submission, work through `docs/APP_STORE_CHECKLIST.md`. Replace legal URLs in `AppLegalLinks.swift` if you host privacy/terms on your own domain.

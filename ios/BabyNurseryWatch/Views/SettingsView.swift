@@ -58,15 +58,24 @@ struct SettingsView: View {
                         Text("Baby & Nursery Watch compares your saved items to public FDA and CPSC data. We are not affiliated with any government agency.")
                             .font(DesignTypography.caption())
                             .foregroundStyle(.secondary)
+                        HStack(spacing: DesignTokens.spaceM) {
+                            Link("Privacy Policy", destination: AppLegalLinks.privacyPolicy)
+                            Link("Terms of Use", destination: AppLegalLinks.termsOfUse)
+                        }
+                        .font(DesignTypography.caption())
+                        .foregroundStyle(DesignColors.steelBlue)
                         Text("Version 1.0")
                             .font(DesignTypography.caption())
                             .foregroundStyle(.tertiary)
+                            #if DEBUG
                             .onLongPressGesture(minimumDuration: 1.5) {
                                 appState.showDeveloperSettings = true
                                 HapticFeedback.lightImpact()
                             }
+                            #endif
                     }
 
+                    #if DEBUG
                     if appState.showDeveloperSettings {
                         settingsCard(title: "Developer") {
                             TextField("Worker base URL", text: Binding(
@@ -78,6 +87,7 @@ struct SettingsView: View {
                             .font(DesignTypography.body())
                         }
                     }
+                    #endif
                 }
                 .padding(DesignTokens.spaceL)
             }

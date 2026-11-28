@@ -156,7 +156,7 @@ final class AppState: ObservableObject {
                 HapticFeedback.success()
             }
         } catch {
-            checkError = error.localizedDescription
+            checkError = UserFacingNetworkError.message(for: error)
             HapticFeedback.error()
         }
     }

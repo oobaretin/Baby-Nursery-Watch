@@ -72,6 +72,8 @@ struct PaywallView: View {
                     }
 
                     AppTheme.disclaimerFooter("Subscriptions renew automatically unless canceled in Apple ID settings.")
+
+                    LegalFooterLinks()
                 }
                 .padding(.bottom, DesignTokens.spaceXXL)
             }

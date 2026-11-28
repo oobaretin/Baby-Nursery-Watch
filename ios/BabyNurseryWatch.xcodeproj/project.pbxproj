@@ -52,6 +52,8 @@
 		B20000000000000000000016 /* CautionRevealMask.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20000000000000000000016 /* CautionRevealMask.swift */; };
 		B20000000000000000000017 /* AlertsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20000000000000000000017 /* AlertsViewModel.swift */; };
 		B20000000000000000000018 /* AlertComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20000000000000000000018 /* AlertComponents.swift */; };
+		B20000000000000000000019 /* AppLegalLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20000000000000000000019 /* AppLegalLinks.swift */; };
+		B20000000000000000000020 /* UserFacingNetworkError.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20000000000000000000020 /* UserFacingNetworkError.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -81,6 +83,7 @@
 		F10000000000000000000014 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		F10000000000000000000016 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		F10000000000000000000017 /* BabyNurseryWatch.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = BabyNurseryWatch.entitlements; sourceTree = "<group>"; };
+		F10000000000000000000020 /* BabyNurseryWatch-Release.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "BabyNurseryWatch-Release.entitlements"; sourceTree = "<group>"; };
 		F10000000000000000000015 /* BabyNurseryWatchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BabyNurseryWatchTests.swift; sourceTree = "<group>"; };
 		F10000000000000000000018 /* BabyNurseryWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BabyNurseryWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F10000000000000000000019 /* BabyNurseryWatchTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BabyNurseryWatchTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -104,6 +107,8 @@
 		F20000000000000000000016 /* CautionRevealMask.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CautionRevealMask.swift; sourceTree = "<group>"; };
 		F20000000000000000000017 /* AlertsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertsViewModel.swift; sourceTree = "<group>"; };
 		F20000000000000000000018 /* AlertComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertComponents.swift; sourceTree = "<group>"; };
+		F20000000000000000000019 /* AppLegalLinks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLegalLinks.swift; sourceTree = "<group>"; };
+		F20000000000000000000020 /* UserFacingNetworkError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserFacingNetworkError.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -161,6 +166,7 @@
 				F10000000000000000000014 /* Assets.xcassets */,
 				F10000000000000000000016 /* Info.plist */,
 				F10000000000000000000017 /* BabyNurseryWatch.entitlements */,
+				F10000000000000000000020 /* BabyNurseryWatch-Release.entitlements */,
 			);
 			path = BabyNurseryWatch;
 			sourceTree = "<group>";
@@ -197,6 +203,7 @@
 			children = (
 				F10000000000000000000004 /* AppTheme.swift */,
 				F1000000000000000000001B /* AppMetrics.swift */,
+				F20000000000000000000019 /* AppLegalLinks.swift */,
 			);
 			path = Theme;
 			sourceTree = "<group>";
@@ -212,6 +219,7 @@
 				F1000000000000000000000A /* SubscriptionManager.swift */,
 				F1000000000000000000000B /* PDFExportService.swift */,
 				F1000000000000000000001A /* PushRegistrationService.swift */,
+				F20000000000000000000020 /* UserFacingNetworkError.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -398,7 +406,9 @@
 				B10000000000000000000002 /* RootView.swift in Sources */,
 				B10000000000000000000003 /* MainTabView.swift in Sources */,
 				B10000000000000000000004 /* AppTheme.swift in Sources */,
+				B20000000000000000000019 /* AppLegalLinks.swift in Sources */,
 				B10000000000000000000005 /* AppState.swift in Sources */,
+				B20000000000000000000020 /* UserFacingNetworkError.swift in Sources */,
 				B10000000000000000000006 /* NurseryStore.swift in Sources */,
 				B10000000000000000000007 /* MatchService.swift in Sources */,
 				B10000000000000000000008 /* OpenFoodFactsClient.swift in Sources */,
@@ -537,7 +547,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = BabyNurseryWatch/BabyNurseryWatch.entitlements;
+				CODE_SIGN_ENTITLEMENTS = "BabyNurseryWatch/BabyNurseryWatch-Release.entitlements";
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;

@@ -38,7 +38,7 @@ final class SubscriptionManager: ObservableObject {
             }
         } catch {
             products = []
-            productLoadError = error.localizedDescription
+            productLoadError = userFacingMessage(for: error)
         }
         await refreshEntitlements()
     }
@@ -52,7 +52,7 @@ final class SubscriptionManager: ObservableObject {
             }
             await purchase(product)
         } catch {
-            purchaseMessage = error.localizedDescription
+            purchaseMessage = userFacingMessage(for: error)
         }
     }
 
@@ -74,7 +74,7 @@ final class SubscriptionManager: ObservableObject {
                 break
             }
         } catch {
-            purchaseMessage = error.localizedDescription
+            purchaseMessage = userFacingMessage(for: error)
         }
     }
 
@@ -94,12 +94,24 @@ final class SubscriptionManager: ObservableObject {
             await refreshEntitlements()
             purchaseMessage = isPro ? "Purchases restored." : "No active Pro subscription found."
         } catch {
-            purchaseMessage = error.localizedDescription
+            purchaseMessage = userFacingMessage(for: error)
         }
     }
 
     private var storeKitSetupHint: String {
-        "Plans didn't load. Run from Xcode with Scheme → Edit Scheme → Run → Options → StoreKit Configuration = Products.storekit (in the ios folder)."
+        #if DEBUG
+        return "Plans didn't load. Run from Xcode with Scheme → Edit Scheme → Run → Options → StoreKit Configuration = Products.storekit (in the ios folder)."
+        #else
+        return "Unable to load subscription plans. Check your connection and try again."
+        #endif
+    }
+
+    private func userFacingMessage(for error: Error) -> String {
+        #if DEBUG
+        return error.localizedDescription
+        #else
+        return "Something went wrong with the App Store. Please try again later."
+        #endif
     }
 
     private func listenForTransactions() -> Task<Void, Never> {
