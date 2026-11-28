@@ -1,0 +1,45 @@
+# Xcode
+ios/DerivedData/
+ios/.derivedData/
+ios/**/*.xcuserstate
+ios/**/xcuserdata/
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Swift Package Manager
+.build/
+.swiftpm/xcode/package.xcworkspace/xcuserdata/
+**/.swiftpm/xcode/xcuserdata/
+Packages/
+Package.resolved
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Xcode local signing (copy from ios/Config/Local.xcconfig.example)
+ios/Config/Local.xcconfig
+
+# Secrets
+.env
+.env.*
+!.env.example
+backend/.dev.vars
+*.p8
+AuthKey_*.p8
+
+# Node
+node_modules/
+backend/dist/
+.wrangler/
+*.log
+
+# IDE
+.idea/
+.vscode/
+.cursor/

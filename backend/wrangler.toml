@@ -1,0 +1,22 @@
+name = "babynurserywatch-api"
+main = "src/index.ts"
+compatibility_date = "2025-11-20"
+
+[observability]
+enabled = true
+
+[[kv_namespaces]]
+binding = "RECALL_CACHE"
+id = "00000000000000000000000000000001"
+preview_id = "00000000000000000000000000000002"
+
+[[kv_namespaces]]
+binding = "DEVICE_REGISTRY"
+id = "00000000000000000000000000000003"
+preview_id = "00000000000000000000000000000004"
+
+[triggers]
+crons = ["0 */6 * * *"]
+
+[vars]
+APNS_TOPIC = "com.babynurserywatch.app"
